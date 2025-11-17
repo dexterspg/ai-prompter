@@ -1,6 +1,7 @@
 import axios from 'axios'
 
-const API_BASE_URL = 'http://localhost:8000'
+// Use relative URLs to leverage Vite's proxy
+const API_BASE_URL = '/api'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -19,7 +20,7 @@ export const excelApi = {
     const formData = new FormData()
     formData.append('file', file)
 
-    const response = await axios.post(`${API_BASE_URL}/api/upload`, formData, {
+    const response = await axios.post(`${API_BASE_URL}/upload`, formData, {
       headers: {
         'Content-Type': 'multipart/form-data',
       },
@@ -35,7 +36,7 @@ export const excelApi = {
    * @returns {Promise} AI analysis response
    */
   async analyzeData(fileId, prompt, sheetName = null) {
-    const response = await api.post('/api/analyze', {
+    const response = await api.post('/analyze', {
       file_id: fileId,
       prompt,
       sheet_name: sheetName,
@@ -49,7 +50,7 @@ export const excelApi = {
    * @returns {Promise} File data
    */
   async getFileData(fileId) {
-    const response = await api.get(`/api/data/${fileId}`)
+    const response = await api.get(`/data/${fileId}`)
     return response.data
   },
 
@@ -59,7 +60,7 @@ export const excelApi = {
    * @returns {Promise} Deletion confirmation
    */
   async deleteFile(fileId) {
-    const response = await api.delete(`/api/data/${fileId}`)
+    const response = await api.delete(`/data/${fileId}`)
     return response.data
   },
 }

@@ -85,10 +85,14 @@ export default {
       uploading.value = true
 
       try {
+        console.log('Uploading file:', file.name)
         const response = await excelApi.uploadFile(file)
+        console.log('Upload successful:', response)
         emit('file-uploaded', response)
       } catch (err) {
-        error.value = err.response?.data?.detail || 'Failed to upload file'
+        console.error('Upload error:', err)
+        const errorMsg = err.response?.data?.detail || err.message || 'Failed to upload file'
+        error.value = errorMsg + ' - Make sure the backend is running on port 8000'
       } finally {
         uploading.value = false
         if (fileInput.value) {
